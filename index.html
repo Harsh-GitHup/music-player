@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light text-center d-flex align-items-center justify-content-center">
+    <div class="container py-5">
+        <h1 class="text-center mb-4 text-primary">Music Player</h1>
+        <div class="row g-4 justify-content-center">
+            <div class="col-12 col-md-6 col-lg-5">
+                <div class="card shadow-lg player-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3 d-md-none">
+                            <h5 class="mb-0 text-secondary">Now Playing</h5>
+                            <button id="toggle-playlist" class="btn btn-outline-secondary btn-sm" aria-label="Toggle playlist" title="Toggle playlist">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4A.5.5 0 0 1 3 3h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="d-flex flex-column align-items-center">
+                            <img id="cover-img" src="http://physical-authority.surge.sh/imgs/1.jpg" alt="cover" class="player-cover mb-3">
+                            <div class="mb-2 text-center">
+                                <h5 id="song-title" class="mb-0 fw-bold">no time</h5>
+                                <small id="song-artist" class="text-muted">lastlings</small>
+                            </div>
+                            <div class="player-controls d-flex align-items-center justify-content-center my-3">
+                                <button id="prev-btn" class="btn btn-outline-secondary btn-lg rounded-circle p-2" aria-label="Previous song">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-skip-backward-fill" viewBox="0 0 16 16">
+                                        <path d="M8.21 8.147l6.481 4.796A.5.5 0 0 0 15.5 12.5V3.5a.5.5 0 0 0-.809-.396L8.21 7.904V3.5a.5.5 0 0 0-.79-.407l-6.5 4.5a.5.5 0 0 0 0 .814l6.5 4.5a.5.5 0 0 0 .79-.407v-4.404z"/>
+                                    </svg>
+                                </button>
+                                <button id="play-btn" class="btn btn-primary btn-lg mx-2 rounded-circle p-3" aria-label="Play/Pause">
+                                    <svg id="play-icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-play-fill" viewBox="0 0 16 16">
+                                        <path d="M11.596 8.697l-6.363 3.692A.5.5 0 0 1 4 12.192V3.808a.5.5 0 0 1 .757-.424l6.363 3.692a.5.5 0 0 1 0 .848z"/>
+                                    </svg>
+                                    <svg id="pause-icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-pause-fill d-none" viewBox="0 0 16 16">
+                                        <path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5zm5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5z"/>
+                                    </svg>
+                                </button>
+                                <button id="next-btn" class="btn btn-outline-secondary btn-lg rounded-circle p-2" aria-label="Next song">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-skip-forward-fill" viewBox="0 0 16 16">
+                                        <path d="M7.79 8.147L1.309 12.943A.5.5 0 0 1 .5 12.5V3.5a.5.5 0 0 1 .809-.396l6.481 4.796V3.5a.5.5 0 0 1 .79-.407l6.5 4.5a.5.5 0 0 1 0 .814l-6.5 4.5a.5.5 0 0 1-.79-.407v-4.404z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="w-100">
+                                <div class="progress" style="height: 8px;">
+                                    <div id="progress-bar" class="progress-bar" role="progressbar" style="width: 0%"></div>
+                                </div>
+                                <div class="d-flex justify-content-between mt-1">
+                                    <small id="current-time">0:00</small>
+                                    <small id="duration">0:00</small>
+                                </div>
+                            </div>
+                        </div>
+                        <hr>
+                        <audio id="audio" src="http://physical-authority.surge.sh/music/1.mp3"></audio>
+                    </div>
+                </div>
+            </div>
+            <div id="playlist-col" class="col-12 col-md-6 col-lg-5 d-none d-md-block">
+                <div class="card shadow-lg h-100 playlist-card">
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="mb-3 text-secondary">Playlist</h6>
+                        <ul id="playlist" class="list-group playlist-list flex-grow-1">
+                            <li class="list-group-item d-flex align-items-center active-song" data-index="0">
+                                <img src="http://physical-authority.surge.sh/imgs/1.jpg" alt="cover 1" class="rounded me-2" width="40" height="40">
+                                <div>
+                                    <div class="fw-bold">no time</div>
+                                    <small class="text-muted">lastlings</small>
+                                </div>
+                                <span class="ms-auto" id="song-time-0"></span>
+                            </li>
+                            <li class="list-group-item d-flex align-items-center" data-index="1">
+                                <img src="http://physical-authority.surge.sh/imgs/2.jpg" alt="cover 2" class="rounded me-2" width="40" height="40">
+                                <div>
+                                    <div class="fw-bold">blinding lights</div>
+                                    <small class="text-muted">the weeknd</small>
+                                </div>
+                                <span class="ms-auto" id="song-time-1"></span>
+                            </li>
+                            <li class="list-group-item d-flex align-items-center" data-index="2">
+                                <img src="http://physical-authority.surge.sh/imgs/3.jpg" alt="cover 3" class="rounded me-2" width="40" height="40">
+                                <div>
+                                    <div class="fw-bold">джованна</div>
+                                    <small class="text-muted">enrasta</small>
+                                </div>
+                                <span class="ms-auto" id="song-time-2"></span>
+                            </li>
+                            <li class="list-group-item d-flex align-items-center" data-index="3">
+                                <img src="http://physical-authority.surge.sh/imgs/4.jpg" alt="cover 4" class="rounded me-2" width="40" height="40">
+                                <div>
+                                    <div class="fw-bold">a man</div>
+                                    <small class="text-muted">travis scott</small>
+                                </div>
+                                <span class="ms-auto" id="song-time-3"></span>
+                            </li>
+                            <li class="list-group-item d-flex align-items-center" data-index="4">
+                                <img src="http://physical-authority.surge.sh/imgs/5.jpg" alt="cover 5" class="rounded me-2" width="40" height="40">
+                                <div>
+                                    <div class="fw-bold">unforgetting</div>
+                                    <small class="text-muted">zaxx</small>
+                                </div>
+                                <span class="ms-auto" id="song-time-4"></span>
+                            </li>
+                            <li class="list-group-item d-flex align-items-center" data-index="5">
+                                <img src="http://physical-authority.surge.sh/imgs/6.jpg" alt="cover 6" class="rounded me-2" width="40" height="40">
+                                <div>
+                                    <div class="fw-bold">waharan</div>
+                                    <small class="text-muted">Randall</small>
+                                </div>
+                                <span class="ms-auto" id="song-time-5"></span>
+                            </li>
+                            <li class="list-group-item d-flex align-items-center" data-index="6">
+                                <img src="http://physical-authority.surge.sh/imgs/7.jpg" alt="cover 7" class="rounded me-2" width="40" height="40">
+                                <div>
+                                    <div class="fw-bold">starlight feat mr gabriel <span class="text-uppercase">4am</span> remix</div>
+                                    <small class="text-muted">jai wolf</small>
+                                </div>
+                                <span class="ms-auto" id="song-time-6"></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
